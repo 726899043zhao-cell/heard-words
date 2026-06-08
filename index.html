@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="听读音、看中文、拼单词。会自动记录错题和学习进度的英语拼写练习。"
+    />
+    <meta name="theme-color" content="#f7f3ea" />
+    <title>听见单词 · 英语拼写练习</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand" id="brand-button" aria-label="返回首页">
+          <span class="brand-mark">a</span>
+          <span>
+            <strong>听见单词</strong>
+            <small>听懂，然后拼出来</small>
+          </span>
+        </button>
+        <button class="icon-button" id="settings-button" aria-label="学习设置">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="screen active" id="home-screen">
+          <div class="hero">
+            <p class="eyebrow">今天也听准一个词</p>
+            <h1>耳朵先认识，<br />手再把它写下来。</h1>
+            <p class="hero-copy">
+              先听读音、看中文，再拼写英文。答错的词会自己回到练习里。
+            </p>
+          </div>
+
+          <section class="today-card">
+            <div class="today-heading">
+              <div>
+                <span class="section-kicker">今日进度</span>
+                <strong><span id="today-count">0</span> / <span id="daily-goal">10</span></strong>
+              </div>
+              <div class="streak-badge"><span id="streak-count">0</span> 天连续</div>
+            </div>
+            <div class="progress-track" aria-label="今日学习进度">
+              <div class="progress-fill" id="daily-progress"></div>
+            </div>
+            <button class="primary-button" id="smart-start">
+              <span>开始今天的练习</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </section>
+
+          <section class="mode-section">
+            <div class="section-title-row">
+              <div>
+                <span class="section-kicker">选择练习</span>
+                <h2>按你的节奏来</h2>
+              </div>
+              <span class="word-total"><span id="word-total">0</span> 词</span>
+            </div>
+            <div class="mode-grid">
+              <button class="mode-card mode-new" data-mode="new">
+                <span class="mode-icon">Aa</span>
+                <span class="mode-copy">
+                  <strong>认识新词</strong>
+                  <small><span id="new-count">0</span> 个还没练过</small>
+                </span>
+                <span class="mode-arrow">→</span>
+              </button>
+              <button class="mode-card mode-review" data-mode="review">
+                <span class="mode-icon">↻</span>
+                <span class="mode-copy">
+                  <strong>智能复习</strong>
+                  <small><span id="review-count">0</span> 个到期词</small>
+                </span>
+                <span class="mode-arrow">→</span>
+              </button>
+              <button class="mode-card mode-wrong" data-mode="wrong">
+                <span class="mode-icon">!</span>
+                <span class="mode-copy">
+                  <strong>错题强化</strong>
+                  <small><span id="wrong-count">0</span> 个需要再听</small>
+                </span>
+                <span class="mode-arrow">→</span>
+              </button>
+            </div>
+          </section>
+
+          <p class="local-note">学习记录只保存在这台设备上，无需注册。</p>
+        </section>
+
+        <section class="screen" id="quiz-screen">
+          <div class="quiz-nav">
+            <button class="back-button" id="quiz-back" aria-label="退出练习">←</button>
+            <div class="quiz-progress-wrap">
+              <div class="quiz-meta">
+                <span id="quiz-mode-label">今日练习</span>
+                <span><span id="question-number">1</span> / <span id="question-total">10</span></span>
+              </div>
+              <div class="progress-track slim">
+                <div class="progress-fill" id="quiz-progress"></div>
+              </div>
+            </div>
+          </div>
+
+          <article class="quiz-card" id="quiz-card">
+            <div class="meaning-block">
+              <span class="section-kicker">中文意思</span>
+              <h2 id="word-meaning">能够的</h2>
+              <p id="word-definition">having the power or skill to do something</p>
+            </div>
+
+            <button class="sound-button" id="sound-button">
+              <span class="sound-rings" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>
+                <strong>播放读音</strong>
+                <small>可以反复听</small>
+              </span>
+            </button>
+
+            <form id="answer-form" autocomplete="off">
+              <label for="answer-input">听到的是哪个单词？</label>
+              <div class="answer-row">
+                <input
+                  id="answer-input"
+                  type="text"
+                  inputmode="latin"
+                  autocapitalize="none"
+                  autocorrect="off"
+                  spellcheck="false"
+                  placeholder="输入英文拼写"
+                />
+                <button type="submit" class="submit-button">检查</button>
+              </div>
+            </form>
+
+            <div class="quiz-tools">
+              <button id="hint-button" class="text-button">给我一点提示</button>
+              <span id="letter-count">4 个字母</span>
+            </div>
+
+            <div class="feedback" id="feedback" aria-live="polite">
+              <div class="feedback-title">
+                <span class="feedback-symbol" id="feedback-symbol">✓</span>
+                <strong id="feedback-heading">拼对了</strong>
+              </div>
+              <p id="correct-spelling"></p>
+              <p class="example" id="word-example"></p>
+              <p class="example-zh" id="word-example-zh"></p>
+              <button class="primary-button" id="next-button" type="button">
+                下一个 <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <section class="screen" id="summary-screen">
+          <div class="summary-card">
+            <span class="summary-mark">✓</span>
+            <p class="eyebrow">这一组完成了</p>
+            <h1>耳朵和手，<br />又默契了一点。</h1>
+            <div class="score-ring">
+              <strong id="summary-score">0</strong>
+              <span>答对</span>
+            </div>
+            <div class="summary-stats">
+              <div><strong id="summary-total">0</strong><span>完成词数</span></div>
+              <div><strong id="summary-wrong">0</strong><span>需要复习</span></div>
+              <div><strong id="summary-listens">0</strong><span>播放次数</span></div>
+            </div>
+            <button class="primary-button" id="summary-home">回到首页</button>
+            <button class="secondary-button" id="retry-wrong">再练一遍错题</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="settings-dialog">
+      <form method="dialog" class="settings-panel">
+        <div class="settings-header">
+          <div>
+            <span class="section-kicker">学习偏好</span>
+            <h2>设置</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="关闭">×</button>
+        </div>
+        <label class="setting-row">
+          <span><strong>每组词数</strong><small>一轮练习的长度</small></span>
+          <select id="batch-size">
+            <option value="5">5 个</option>
+            <option value="10">10 个</option>
+            <option value="20">20 个</option>
+            <option value="30">30 个</option>
+          </select>
+        </label>
+        <label class="setting-row">
+          <span><strong>每日目标</strong><small>首页进度目标</small></span>
+          <select id="goal-size">
+            <option value="5">5 个</option>
+            <option value="10">10 个</option>
+            <option value="20">20 个</option>
+            <option value="30">30 个</option>
+          </select>
+        </label>
+        <label class="setting-row">
+          <span><strong>读音速度</strong><small>慢一点更容易分辨</small></span>
+          <select id="speech-rate">
+            <option value="0.72">慢速</option>
+            <option value="0.86">标准</option>
+            <option value="1">稍快</option>
+          </select>
+        </label>
+        <label class="setting-row switch-row">
+          <span><strong>进入题目自动播放</strong><small>也可以随时手动重播</small></span>
+          <input type="checkbox" id="auto-play" />
+        </label>
+        <button class="danger-button" id="reset-progress" type="button">清空本机学习记录</button>
+      </form>
+    </dialog>
+
+    <script src="words.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

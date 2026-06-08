@@ -1,0 +1,10 @@
+{
+  "name": "听见单词",
+  "short_name": "听见单词",
+  "description": "听读音、看中文、拼写英文，自动记录错题和学习进度。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f3ea",
+  "theme_color": "#276954",
+  "icons": []
+}
